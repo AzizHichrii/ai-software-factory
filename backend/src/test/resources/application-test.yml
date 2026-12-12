@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:aif;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+
+aif:
+  llm:
+    provider: mock
+  rag:
+    enabled: false
+  runner:
+    enabled: false
+  storage:
+    root: ./target/test-storage
+  security:
+    jwt-secret: test-secret-test-secret-test-secret-0123456789
