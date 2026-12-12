@@ -1,0 +1,16 @@
+# secrets
+.env
+# build outputs
+backend/target/
+backend/data/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+.venv/
+# IDE
+.idea/
+.vscode/
+*.iml

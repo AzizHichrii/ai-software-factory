@@ -1,0 +1,90 @@
+server:
+  port: 8080
+  error:
+    include-stacktrace: never
+
+spring:
+  application:
+    name: ai-software-factory
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/aifactory}
+    username: ${DB_USER:aifactory}
+    password: ${DB_PASSWORD:aifactory}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  ai:
+    openai:
+      # Google Gemini through its OpenAI-compatible endpoint.
+      api-key: ${GEMINI_API_KEY:not-set}
+      base-url: ${LLM_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}
+      chat:
+        completions-path: /chat/completions
+        options:
+          model: ${LLM_CHAT_MODEL:gemini-2.5-flash}
+          temperature: 0.2
+      embedding:
+        embeddings-path: /embeddings
+        options:
+          model: ${LLM_EMBEDDING_MODEL:gemini-embedding-001}
+          dimensions: ${RAG_DIMENSIONS:768}
+
+aif:
+  llm:
+    # gemini = real calls through Spring AI, mock = deterministic offline answers (demo / tests)
+    provider: ${LLM_PROVIDER:mock}
+    max-retries: 3
+    timeout-seconds: 120
+    max-input-chars: 60000
+  security:
+    jwt-secret: ${JWT_SECRET:change-me-change-me-change-me-change-me-0123456789}
+    access-token-minutes: 60
+    refresh-token-days: 7
+    registration-enabled: ${REGISTRATION_ENABLED:true}
+    max-failed-logins: 5
+    lock-minutes: 15
+    cors-origins: ${CORS_ORIGINS:http://localhost:4200,http://localhost}
+  admin:
+    email: ${ADMIN_EMAIL:admin@aifactory.local}
+    password: ${ADMIN_PASSWORD:Admin@12345}
+  storage:
+    root: ${STORAGE_ROOT:./data}
+  ai-service:
+    url: ${AI_SERVICE_URL:http://localhost:8000}
+    token: ${INTERNAL_TOKEN:dev-internal-token}
+  runner:
+    url: ${RUNNER_URL:http://localhost:8100}
+    token: ${INTERNAL_TOKEN:dev-internal-token}
+    enabled: ${RUNNER_ENABLED:true}
+    timeout-seconds: 600
+  rag:
+    enabled: ${RAG_ENABLED:true}
+    dimensions: ${RAG_DIMENSIONS:768}
+    top-k: 4
+    chunk-size: 800
+    chunk-overlap: 120
+  workflow:
+    max-correction-attempts: 2
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%X{correlationId:-}] %logger{36} - %msg%n"
