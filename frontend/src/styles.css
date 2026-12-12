@@ -22,7 +22,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1rem 0; }
 .card.wide { max-width: 980px; }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1rem; }
 .row { display: flex; gap: 1rem; flex-wrap: wrap; }
-.grow { flex: 1; }
+.grow { flex: 1; min-width: 0; }
 .field { display: flex; flex-direction: column; margin-bottom: .9rem; min-width: 180px; }
 .field label { font-weight: 600; font-size: .88rem; margin-bottom: .3rem; }
 input, select, textarea { padding: .55rem .65rem; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; background: #fff; width: 100%; }
@@ -88,6 +88,7 @@ tr.selected { background: #eef2ff; }
 .markdown table { margin: .6rem 0; }
 .markdown pre { background: #f1f5f9; padding: .8rem; border-radius: 8px; overflow: auto; }
 .diagram { overflow: auto; background: #fff; padding: .5rem; text-align: center; }
+.diagram svg { max-width: 100%; height: auto; }
 .hit { border-top: 1px solid var(--line); padding-top: .6rem; margin-top: .6rem; }
 .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #312e81, #1e293b); }
 .auth-card { width: 420px; max-width: 92vw; }
