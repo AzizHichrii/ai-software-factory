@@ -13,7 +13,8 @@ public class MockLlmClient implements LlmClient {
 
     @Override
     public LlmResponse complete(LlmRequest request) {
-        String text = section(request.user(), "<business_need>", "</business_need>");
+        // JSON keys (e.g. "category") must not be mistaken for business vocabulary.
+        String text = section(request.user(), "<business_need>", "</business_need>").replaceAll("\"[A-Za-z]+\"\\s*:", " ");
         Object answer = switch (request.promptName()) {
             case "requirements" -> requirements(text);
             case "architecture" -> architecture(MockDomainCatalog.detect(text));

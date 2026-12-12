@@ -106,7 +106,7 @@ public class CorrectionAgent implements Agent {
     }
 
     /** Guardrails of J.3. */
-    static List<String> check(Proposal proposal, Map<String, String> files) {
+    public static List<String> check(Proposal proposal, Map<String, String> files) {
         List<String> problems = new ArrayList<>();
         if (proposal.path() == null || proposal.path().isBlank()) {
             problems.add("the model did not identify a safe fix");
