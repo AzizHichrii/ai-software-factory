@@ -80,8 +80,8 @@ public class RagService {
             throw new UncheckedIOException(e);
         }
         doc.setSourcePath(target.toString());
-        documents.save(doc);
-        return index(doc);
+        // The id is assigned before persisting, so save() merges: keep the managed instance it returns.
+        return index(documents.save(doc));
     }
 
     /** Extract -> clean/chunk (Python) -> embed -> store vectors -> mark indexed. */
@@ -92,7 +92,7 @@ public class RagService {
             return documents.save(doc);
         }
         doc.setProcessingStatus(KnowledgeDocument.Status.PROCESSING);
-        documents.save(doc);
+        doc = documents.save(doc);
         try {
             byte[] bytes = Files.readAllBytes(Path.of(doc.getSourcePath()));
             AiServiceClient.ExtractionResult result = aiService.extract(doc.getName(), bytes, props.chunkSize(), props.chunkOverlap());
