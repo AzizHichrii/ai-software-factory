@@ -8,6 +8,8 @@ import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
+import org.springframework.ai.retry.NonTransientAiException;
+import org.springframework.ai.retry.TransientAiException;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
@@ -51,9 +53,20 @@ public class SpringAiLlmClient implements LlmClient {
             throw new LlmException("LLM provider unavailable", true, e);
         } catch (LlmException e) {
             throw e;
+        } catch (NonTransientAiException e) {
+            throw new LlmException("LLM provider rejected the request: " + describe(e), false, e);
+        } catch (TransientAiException e) {
+            throw new LlmException("LLM provider temporarily unavailable: " + describe(e), true, e);
         } catch (RuntimeException e) {
             throw new LlmException("LLM call failed: " + e.getClass().getSimpleName(), true, e);
         }
+    }
+
+    /** Provider error without secrets, short enough for the UI. */
+    static String describe(Exception e) {
+        String m = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+        m = m.replaceAll("(?i)(key=|api[_-]?key[\"':= ]+)[A-Za-z0-9._-]+", "$1***").replaceAll("\\s+", " ");
+        return m.length() > 300 ? m.substring(0, 300) + "…" : m;
     }
 
     @Override

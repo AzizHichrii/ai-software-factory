@@ -114,7 +114,9 @@ public class RagService {
         } catch (Exception e) {
             log.warn("Indexing of {} failed: {}", doc.getName(), e.getMessage());
             doc.setProcessingStatus(KnowledgeDocument.Status.FAILED);
-            doc.setErrorMessage("Indexing failed: " + e.getClass().getSimpleName());
+            String detail = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+            detail = detail.replaceAll("(?i)(key=)[A-Za-z0-9._-]+", "$1***");
+            doc.setErrorMessage("Indexing failed: " + (detail.length() > 300 ? detail.substring(0, 300) + "…" : detail));
         }
         return documents.save(doc);
     }

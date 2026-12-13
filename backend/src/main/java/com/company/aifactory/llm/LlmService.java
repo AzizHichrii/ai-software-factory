@@ -60,6 +60,7 @@ public class LlmService {
                 throw new LlmException("LLM call interrupted", false, e);
             }
             logCall(request, System.currentTimeMillis() - start, null, "FAILED", last.getMessage());
+            log.warn("LLM call {} / {} failed (attempt {}): {}", request.agent(), request.promptName(), attempt, last.getMessage());
             if (!last.isRetryable()) break;
             log.warn("LLM attempt {} failed ({}), retrying", attempt, last.getMessage());
             sleep(1000L * (1L << (attempt - 1)));
