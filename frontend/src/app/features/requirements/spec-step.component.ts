@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { apiError } from '../../core/services/api-error';
 import { FactoryService } from '../../core/services/factory.service';
-import { SpecCollection, SpecDocument, SpecItems } from '../../shared/models/api.models';
+import { SpecCollection, SpecDocument, SpecItems, UmlDiagrams } from '../../shared/models/api.models';
 import { MarkdownViewComponent } from '../../shared/components/markdown-view.component';
 import { MermaidViewComponent } from '../../shared/components/mermaid-view.component';
 import { StatusBadgeComponent } from '../../shared/components/status-badge.component';
@@ -94,6 +94,27 @@ const TITLES: Record<SpecCollection, string> = {
               <app-mermaid [source]="s.diagramSource" />
             }
             <app-markdown [text]="s.content" />
+            @if (collection === 'architecture' && uml) {
+              <h3>Diagrammes UML</h3>
+              <h4>Diagramme de cas d'utilisation <span class="muted small">(exigences v{{ uml.requirementsVersion }})</span></h4>
+              @if (uml.useCase) {
+                <app-mermaid [source]="uml.useCase" />
+              } @else {
+                <p class="muted small">Disponible après la génération des exigences.</p>
+              }
+              <h4>Diagramme de classes @if (uml.dataModelVersion) { <span class="muted small">(modèle de données v{{ uml.dataModelVersion }})</span> }</h4>
+              @if (uml.classDiagram) {
+                <app-mermaid [source]="uml.classDiagram" />
+              } @else {
+                <p class="muted small">Disponible après la génération du modèle de données (étape suivante).</p>
+              }
+              <h4>Diagramme de séquence — création d'un enregistrement</h4>
+              @if (uml.sequence) {
+                <app-mermaid [source]="uml.sequence" />
+              } @else {
+                <p class="muted small">Disponible après la génération du modèle de données (étape suivante).</p>
+              }
+            }
           }
         } @else {
           <p class="muted">Lancez le workflow ou cliquez sur « Générer ».</p>
@@ -119,6 +140,7 @@ export class SpecStepComponent implements OnChanges {
   draftMd = '';
   draftJson = '';
   raw: string | null = null;
+  uml: UmlDiagrams | null = null;
   busy = false;
   error: string | null = null;
   info: string | null = null;
@@ -140,6 +162,9 @@ export class SpecStepComponent implements OnChanges {
       },
       error: (e: unknown) => (this.error = apiError(e))
     });
+    if (this.collection === 'architecture') {
+      this.factory.uml(this.projectId).subscribe({ next: (u) => (this.uml = u), error: () => (this.uml = null) });
+    }
   }
 
   select(v: SpecDocument): void {

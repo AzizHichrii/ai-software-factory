@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
-  AgentExecution, ArtifactList, ReviewReport, SpecCollection, SpecDocument, SpecItems, TestResult, Workflow
+  AgentExecution, ArtifactList, ReviewReport, SpecCollection, SpecDocument, SpecItems, TestResult, UmlDiagrams, Workflow
 } from '../../shared/models/api.models';
 
 /** Workflow, agents, versioned deliverables, generated code, tests, reviews and export. */
@@ -54,6 +54,10 @@ export class FactoryService {
 
   raw(items: SpecItems, id: string): Observable<{ rawOutput: string }> {
     return this.http.get<{ rawOutput: string }>(`${this.api}/${items}/${id}/raw`);
+  }
+
+  uml(projectId: string): Observable<UmlDiagrams> {
+    return this.http.get<UmlDiagrams>(`${this.api}/projects/${projectId}/uml`);
   }
 
   generateCode(projectId: string): Observable<Workflow> {

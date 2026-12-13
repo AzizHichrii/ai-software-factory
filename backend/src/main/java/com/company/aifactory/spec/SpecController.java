@@ -1,6 +1,12 @@
 package com.company.aifactory.spec;
 
+import com.company.aifactory.agent.architecture.UmlDiagrams;
 import com.company.aifactory.agent.common.AgentType;
+import com.company.aifactory.agent.database.DatabaseSpecification;
+import com.company.aifactory.agent.requirements.RequirementsSpecification;
+import com.company.aifactory.project.Project;
+import com.company.aifactory.project.ProjectRepository;
+import com.company.aifactory.shared.Json;
 import com.company.aifactory.spec.SpecDtos.*;
 import com.company.aifactory.workflow.WorkflowController.WorkflowResponse;
 import com.company.aifactory.workflow.WorkflowService;
@@ -8,6 +14,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -27,10 +34,12 @@ public class SpecController {
 
     private final SpecService specs;
     private final WorkflowService workflows;
+    private final ProjectRepository projects;
 
-    public SpecController(SpecService specs, WorkflowService workflows) {
+    public SpecController(SpecService specs, WorkflowService workflows, ProjectRepository projects) {
         this.specs = specs;
         this.workflows = workflows;
+        this.projects = projects;
     }
 
     @PostMapping("/projects/{projectId}/{collection:requirements|architecture|database-design}/generate")
@@ -81,6 +90,31 @@ public class SpecController {
         SpecDocument doc = specs.reject(kind, id, request == null ? null : request.comment());
         workflows.onRejected(doc.getProjectId(), kind);
         return SpecResponse.from(kind, doc);
+    }
+
+    /**
+     * UML views derived from the latest approved (else latest) requirements and data model:
+     * use cases, domain classes and the creation sequence.
+     */
+    @GetMapping("/projects/{projectId}/uml")
+    public Map<String, Object> uml(@PathVariable UUID projectId) {
+        specs.versions(DocKind.REQUIREMENTS, projectId);
+        SpecDocument req = specs.latestApproved(DocKind.REQUIREMENTS, projectId)
+                .or(() -> specs.latest(DocKind.REQUIREMENTS, projectId)).orElse(null);
+        SpecDocument db = specs.latestApproved(DocKind.DATABASE, projectId)
+                .or(() -> specs.latest(DocKind.DATABASE, projectId)).orElse(null);
+        String projectName = projects.findById(projectId).map(Project::getName).orElse("Système");
+        RequirementsSpecification r = req == null || req.getStructuredContent() == null ? null
+                : Json.read(req.getStructuredContent(), RequirementsSpecification.class);
+        DatabaseSpecification d = db == null || db.getStructuredContent() == null ? null
+                : Json.read(db.getStructuredContent(), DatabaseSpecification.class).normalized();
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("useCase", UmlDiagrams.useCases(r, projectName));
+        out.put("classDiagram", UmlDiagrams.classes(d));
+        out.put("sequence", UmlDiagrams.creationSequence(d));
+        out.put("requirementsVersion", req == null ? null : req.getVersion());
+        out.put("dataModelVersion", db == null ? null : db.getVersion());
+        return out;
     }
 
     @GetMapping("/{items:requirements|architectures|database-designs}/{id}/approvals")

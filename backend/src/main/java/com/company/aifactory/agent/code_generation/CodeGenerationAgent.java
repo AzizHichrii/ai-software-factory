@@ -1,6 +1,8 @@
 package com.company.aifactory.agent.code_generation;
 
+import com.company.aifactory.agent.architecture.UmlDiagrams;
 import com.company.aifactory.agent.common.*;
+import com.company.aifactory.agent.requirements.RequirementsSpecification;
 import com.company.aifactory.agent.database.DatabaseSpecValidator;
 import com.company.aifactory.agent.database.DatabaseSpecification;
 import com.company.aifactory.agent.database.Naming;
@@ -134,6 +136,11 @@ public class CodeGenerationAgent implements Agent {
         out.add(doc("docs/data-model.md", design.getContent()));
         out.add(new GeneratedFile("docs/diagrams/components.mmd", nz(architecture.getDiagramSource()), Artifact.Type.DIAGRAM, "ARCHITECTURE"));
         out.add(new GeneratedFile("docs/diagrams/erd.mmd", nz(design.getErdSource()), Artifact.Type.DIAGRAM, "DATABASE"));
+        RequirementsSpecification req = Json.read(requirements.getStructuredContent(), RequirementsSpecification.class);
+        DatabaseSpecification model = Json.read(design.getStructuredContent(), DatabaseSpecification.class).normalized();
+        out.add(new GeneratedFile("docs/diagrams/use-cases.mmd", nz(UmlDiagrams.useCases(req, p.getName())), Artifact.Type.DIAGRAM, "ARCHITECTURE"));
+        out.add(new GeneratedFile("docs/diagrams/classes.mmd", nz(UmlDiagrams.classes(model)), Artifact.Type.DIAGRAM, "ARCHITECTURE"));
+        out.add(new GeneratedFile("docs/diagrams/sequence-create.mmd", nz(UmlDiagrams.creationSequence(model)), Artifact.Type.DIAGRAM, "ARCHITECTURE"));
         out.add(new GeneratedFile("database/V1__init.sql", nz(design.getSqlContent()), Artifact.Type.SQL, "DATABASE"));
         out.add(doc("tests/README.md", """
                 # Tests

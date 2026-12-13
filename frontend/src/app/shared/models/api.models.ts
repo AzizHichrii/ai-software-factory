@@ -210,3 +210,11 @@ export interface AdminStats {
   tokensOutput: number;
   knowledgeDocuments: number;
 }
+
+export interface UmlDiagrams {
+  useCase: string | null;
+  classDiagram: string | null;
+  sequence: string | null;
+  requirementsVersion: number | null;
+  dataModelVersion: number | null;
+}
