@@ -91,3 +91,13 @@ Voir [`documentation/demo-guide.md`](documentation/demo-guide.md) : projet « Ge
 - [Agents et prompts versionnés](documentation/agents-and-prompts.md)
 - [Sécurité](documentation/security.md)
 - [Limites connues et décisions à confirmer](documentation/limits.md)
+
+## Déploiement sur un serveur (lien public)
+
+Sur un serveur Ubuntu neuf (2 vCPU / 4 Go RAM minimum, ports 80 et 443 ouverts) :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AzizHichrii/ai-software-factory/main/deploy/install-vps.sh | sudo bash
+```
+
+Le script installe Docker, clone le dépôt, génère les secrets, demande la clé Gemini et le mot de passe admin, puis démarre la plateforme en HTTPS sur `https://<ip>.sslip.io`. Seuls les ports 80/443 sont exposés. Les testeurs créent leur compte via « Créer un compte ».
