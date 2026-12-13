@@ -17,15 +17,16 @@ public class LlmConfig {
     @Bean
     public LlmClient llmClient(AppProperties props, ObjectProvider<ChatModel> chatModel,
                                @Value("${spring.ai.openai.chat.options.model:gemini}") String model,
-                               @Value("${spring.ai.openai.api-key:not-set}") String apiKey) {
+                               @Value("${spring.ai.openai.api-key:not-set}") String apiKey,
+                               @Value("${spring.ai.openai.base-url:}") String baseUrl) {
         if (props.llm().isMock()) {
             log.warn("LLM provider = mock: agents return deterministic offline answers");
             return new MockLlmClient();
         }
         if (apiKey == null || apiKey.isBlank() || apiKey.equals("not-set")) {
-            throw new IllegalStateException("LLM_PROVIDER=gemini requires GEMINI_API_KEY");
+            throw new IllegalStateException("LLM_PROVIDER=" + props.llm().provider() + " requires LLM_API_KEY (or GEMINI_API_KEY)");
         }
-        log.info("LLM provider = gemini, model = {}", model);
-        return new SpringAiLlmClient(chatModel.getObject(), model);
+        log.info("LLM provider = {}, model = {}, endpoint = {}", props.llm().provider(), model, baseUrl);
+        return new SpringAiLlmClient(chatModel.getObject(), model, props.llm().provider());
     }
 }

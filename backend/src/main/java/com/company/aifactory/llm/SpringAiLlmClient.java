@@ -16,15 +16,17 @@ import org.springframework.web.client.ResourceAccessException;
 
 import java.util.List;
 
-/** Calls Google Gemini (OpenAI-compatible endpoint) through the Spring AI ChatModel. */
+/** Calls an OpenAI-compatible provider (Gemini, Meta Llama API, OpenAI...) through the Spring AI ChatModel. */
 public class SpringAiLlmClient implements LlmClient {
 
     private final ChatModel chatModel;
     private final String model;
+    private final String provider;
 
-    public SpringAiLlmClient(ChatModel chatModel, String model) {
+    public SpringAiLlmClient(ChatModel chatModel, String model, String provider) {
         this.chatModel = chatModel;
         this.model = model;
+        this.provider = provider;
     }
 
     @Override
@@ -43,7 +45,7 @@ public class SpringAiLlmClient implements LlmClient {
             return new LlmResponse(text, in, out, model);
         } catch (HttpClientErrorException e) {
             int code = e.getStatusCode().value();
-            if (code == 401 || code == 403) throw new LlmException("LLM authentication failed - check GEMINI_API_KEY", false, e);
+            if (code == 401 || code == 403) throw new LlmException("LLM authentication failed - check LLM_API_KEY", false, e);
             if (code == 429) throw new LlmException("LLM rate limit reached", true, e);
             if (code == 400 && e.getResponseBodyAsString().contains("token")) {
                 throw new LlmException("Context too large for the model", false, e);
@@ -71,7 +73,7 @@ public class SpringAiLlmClient implements LlmClient {
 
     @Override
     public String provider() {
-        return "gemini";
+        return provider;
     }
 
     @Override

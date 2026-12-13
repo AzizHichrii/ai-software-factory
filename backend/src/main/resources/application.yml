@@ -30,8 +30,8 @@ spring:
         initial-interval: 1s
         max-interval: 5s
     openai:
-      # Google Gemini through its OpenAI-compatible endpoint.
-      api-key: ${GEMINI_API_KEY:not-set}
+      # Any OpenAI-compatible provider: Google Gemini (default), Meta Llama API, OpenAI...
+      api-key: ${LLM_API_KEY:${GEMINI_API_KEY:not-set}}
       base-url: ${LLM_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}
       chat:
         completions-path: /chat/completions
@@ -46,7 +46,7 @@ spring:
 
 aif:
   llm:
-    # gemini = real calls through Spring AI, mock = deterministic offline answers (demo / tests)
+    # mock = deterministic offline answers; any other value (gemini, llama, openai) = real calls through Spring AI
     provider: ${LLM_PROVIDER:mock}
     max-retries: 3
     timeout-seconds: 120
@@ -74,6 +74,8 @@ aif:
     timeout-seconds: 600
   rag:
     enabled: ${RAG_ENABLED:true}
+    # provider = embeddings from the LLM provider; hash = local hashed vectors (for providers without an embeddings API)
+    embeddings: ${RAG_EMBEDDINGS:provider}
     dimensions: ${RAG_DIMENSIONS:768}
     top-k: 4
     chunk-size: 800

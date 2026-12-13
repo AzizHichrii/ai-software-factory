@@ -27,7 +27,11 @@ public record AppProperties(Llm llm, Security security, Admin admin, Storage sto
 
     public record Runner(String url, String token, boolean enabled, int timeoutSeconds) {}
 
-    public record Rag(boolean enabled, int dimensions, int topK, int chunkSize, int chunkOverlap) {}
+    public record Rag(boolean enabled, String embeddings, int dimensions, int topK, int chunkSize, int chunkOverlap) {
+        public boolean localHash() {
+            return "hash".equalsIgnoreCase(embeddings);
+        }
+    }
 
     public record Workflow(int maxCorrectionAttempts) {}
 }

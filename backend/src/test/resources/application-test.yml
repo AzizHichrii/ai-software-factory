@@ -15,6 +15,7 @@ aif:
     provider: mock
   rag:
     enabled: false
+    embeddings: hash
   runner:
     enabled: false
   storage:

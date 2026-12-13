@@ -21,7 +21,7 @@ public class EmbeddingService {
 
     public EmbeddingService(ObjectProvider<EmbeddingModel> model, AppProperties properties) {
         this.model = model;
-        this.mock = properties.llm().isMock();
+        this.mock = properties.llm().isMock() || properties.rag().localHash();
         this.dimensions = properties.rag().dimensions();
     }
 
@@ -31,7 +31,7 @@ public class EmbeddingService {
     }
 
     public String model() {
-        return mock ? "mock-hash-embedding" : "gemini-embedding";
+        return mock ? "local-hash-embedding" : "provider-embedding";
     }
 
     /** Truncates (Matryoshka-style) or pads to the configured size, then L2-normalises. */

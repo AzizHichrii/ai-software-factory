@@ -45,6 +45,9 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-aifactory}
       LLM_PROVIDER: ${LLM_PROVIDER:-mock}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-not-set}
+      LLM_API_KEY: ${LLM_API_KEY:-${GEMINI_API_KEY:-not-set}}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai}
+      RAG_EMBEDDINGS: ${RAG_EMBEDDINGS:-provider}
       LLM_CHAT_MODEL: ${LLM_CHAT_MODEL:-gemini-2.5-flash}
       LLM_EMBEDDING_MODEL: ${LLM_EMBEDDING_MODEL:-gemini-embedding-001}
       JWT_SECRET: ${JWT_SECRET:-change-me-change-me-change-me-change-me-0123456789}
