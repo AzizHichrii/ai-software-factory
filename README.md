@@ -101,3 +101,12 @@ curl -fsSL https://raw.githubusercontent.com/AzizHichrii/ai-software-factory/mai
 ```
 
 Le script installe Docker, clone le dépôt, génère les secrets, demande la clé Gemini et le mot de passe admin, puis démarre la plateforme en HTTPS sur `https://<ip>.sslip.io`. Seuls les ports 80/443 sont exposés. Les testeurs créent leur compte via « Créer un compte ».
+
+## Tester gratuitement avec GitHub Codespaces
+
+1. (Optionnel) GitHub > Settings > Codespaces > Secrets : ajouter `GEMINI_API_KEY` (et `AIF_ADMIN_PASSWORD`) pour ce dépôt. Sans clé, la plateforme démarre en mode `mock`.
+2. Sur le dépôt : **Code > Codespaces > Create codespace on main**.
+3. Attendre la fin du démarrage (10-20 min la première fois) : le terminal affiche le lien public et le compte admin.
+4. Partager le lien `https://<codespace>-4200.app.github.dev` ; les testeurs créent leur compte.
+
+Le lien fonctionne tant que le Codespace est allumé (quota gratuit : 120 heures-cœur/mois).
