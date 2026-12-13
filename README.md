@@ -64,7 +64,7 @@ Services : `postgres` (port hôte 5433), `ai-service`, `runner`, `backend` (8080
 |---|---|---|
 | `LLM_PROVIDER` | `mock` | `gemini` ou `mock` |
 | `GEMINI_API_KEY` | — | Clé Google AI Studio |
-| `LLM_CHAT_MODEL` | `gemini-2.5-flash` | Modèle de génération |
+| `LLM_CHAT_MODEL` | `gemini-3.5-flash-lite` | Modèle de génération |
 | `LLM_EMBEDDING_MODEL` | `gemini-embedding-001` | Modèle d'embeddings (768 dimensions) |
 | `JWT_SECRET` | valeur de dev | ≥ 32 caractères, à changer |
 | `INTERNAL_TOKEN` | valeur de dev | Secret partagé backend ↔ services internes |

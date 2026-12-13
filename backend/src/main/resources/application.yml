@@ -36,7 +36,7 @@ spring:
       chat:
         completions-path: /chat/completions
         options:
-          model: ${LLM_CHAT_MODEL:gemini-2.5-flash}
+          model: ${LLM_CHAT_MODEL:gemini-3.5-flash-lite}
           temperature: 0.2
       embedding:
         embeddings-path: /embeddings

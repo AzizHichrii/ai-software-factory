@@ -11,7 +11,7 @@
 
 | Point | Choix actuel |
 |---|---|
-| Fournisseur LLM / budget | Google Gemini (`gemini-2.5-flash`), mode `mock` hors ligne |
+| Fournisseur LLM / budget | Google Gemini (`gemini-3.5-flash-lite`), mode `mock` hors ligne |
 | Modèle cloud ou local | Cloud ; l'interface `LlmClient` permet d'ajouter un client local (ex. Ollama) |
 | Spring Boot / Spring AI | 3.4.5 / 1.0.0, Java 21 |
 | Angular | 19.2 |
