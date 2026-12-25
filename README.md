@@ -2,8 +2,6 @@
 
 Plateforme web qui transforme une **description métier en langage naturel** en un **projet Spring Boot + Angular + PostgreSQL** généré, compilé, testé dans un environnement isolé, revu et exportable — via un processus guidé, traçable et validé par un humain à chaque étape importante.
 
-> PFE Sofrecom Tunisie — Sujet 22 « Développement d'une AI Software Factory basée sur des agents IA ».
-
 ## Fonctionnalités
 
 | Module | Contenu |
